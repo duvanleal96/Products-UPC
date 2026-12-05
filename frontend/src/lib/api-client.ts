@@ -7,6 +7,7 @@ interface NestErrorBody {
   statusCode?: number;
   message?: string | string[];
   error?: string;
+  errorId?: string;
 }
 
 export class ApiError extends Error {
@@ -14,6 +15,7 @@ export class ApiError extends Error {
     public readonly status: number,
     message: string,
     public readonly messages: string[] = [message],
+    public readonly errorId?: string,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -30,7 +32,7 @@ export class ApiError extends Error {
     const messages = Array.isArray(raw)
       ? raw
       : [raw ?? body?.error ?? res.statusText ?? 'Error inesperado'];
-    return new ApiError(res.status, messages.join('. '), messages);
+    return new ApiError(res.status, messages.join('. '), messages, body?.errorId);
   }
 }
 
