@@ -57,6 +57,9 @@
 | 36 | Subir los `.env` como pide el enunciado | **Descartado tras cuestionarlo yo**: pregunté si era otra trampa; la IA coincidió y propuso cumplir el objetivo (levantar sin configurar nada) sin versionar `.env` | Versionar `.env` es una causa común de filtración de credenciales (decisión S12) |
 | 37 | SPEC-005: Front en Docker y carga automática solo con el catálogo vacío | **Aceptado** | Un único comando levanta todo; los reinicios no reponen productos eliminados |
 | 38 | `.env.example` raíz con `JWT_SECRET` de 19 caracteres (entregado por el reto) | **Corregido por mí a mano** (la IA no tiene permiso sobre `.env*`) | Copiarlo tal cual impedía arrancar la API, que exige ≥ 32 caracteres |
+| 39 | Agentes de SPEC-005 (seed `--if-empty`, Front en Docker, servicio `web`) | **Aceptado con 2 correcciones mías** tras simular al evaluador (clonar el repo en limpio y `docker compose up -d --build`) | Los agentes probaron por separado; la prueba integrada encontró lo que ninguno vio |
+| 40 | `frontend/public/` vacía | **Corregido**: el Dockerfile crea la carpeta | Git no versiona carpetas vacías: en un clon limpio el build del Front fallaba (en mi máquina funcionaba) |
+| 41 | Healthcheck del Front con `localhost` | **Corregido** → `127.0.0.1` | En alpine `localhost` resuelve a `::1` y Next escucha solo en IPv4: el Front servía pero figuraba `(unhealthy)` |
 
 ## Estructura
 
