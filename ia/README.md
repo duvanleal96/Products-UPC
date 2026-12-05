@@ -34,6 +34,11 @@
 | 13 | Agente backend: afirmó que `backend/dist` estaba ignorado | **Corregido** → `.gitignore` con patrones no anclados | `/dist` solo ignoraba la raíz; se habrían subido artefactos de build |
 | 14 | Agente backend: registraba advertencias antes del último filtro de rechazo | **Corregido** | Una fila podía quedar como REJECTED y WARNING a la vez |
 | 15 | Agente de tests: 38 tests unitarios | **Aceptado con ajustes** (formato Prettier y tipado de un mock) | El agente no puede ejecutar comandos; al correrlos aparecieron errores de lint |
+| 16 | Spec HU-03: secreto JWT solo en la API e ignorar `X-Jwt-Secret` (S2) | **Aceptado** | Con el diseño del reto cualquiera podría fabricar un token de admin |
+| 17 | Spec HU-03: expiración del token de 8 h (S3) | **Modificado** → 1 h | Decisión mía: ventana de riesgo más corta, igual al `.env.example` del reto |
+| 18 | Spec HU-03: token en `localStorage` (S10) | **Aceptado tras discutirlo**: pedí analizarlo; como el token debe ir en `Authorization: Bearer`, una cookie httpOnly no sirve. Se añadió CSP como mitigación | Con Bearer, JavaScript necesita leer el token; la defensa real es prevenir XSS y acotar la expiración |
+| 19 | Spec HU-03: token en el header para todos los métodos, no en el body (S6) | **Aceptado y reforzado**: decidí que siempre vaya en `Authorization: Bearer` | Un solo mecanismo estándar (RFC 6750) |
+| 20 | Spec HU-03: GET de login exacto + POST para el Front (S1), mensaje 401 único (S5), CORS restringido (S9), límite de intentos | **Aceptado** | Cumple el contrato evaluado sin exponer credenciales ni permitir enumeración de usuarios |
 
 ## Estructura
 
