@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files: .env and .env.example are committed on purpose (demo values only)
-.env*.local
+# env files are NOT committed (decision S12); only .env.example
+.env*
+!.env.example
 
 # vercel
 .vercel
