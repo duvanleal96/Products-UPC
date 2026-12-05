@@ -1,6 +1,6 @@
 ---
 id: SPEC-005
-status: IN_PROGRESS
+status: IMPLEMENTED
 feature: arranque-un-comando
 created: 2026-12-04
 updated: 2026-12-04
@@ -169,26 +169,26 @@ Sin cambios de pantallas.
 ## 3. LISTA DE TAREAS
 
 ### Backend
-- [ ] `SeedService.isCatalogEmpty()` y flag `--if-empty` en `seed.command.ts`
-- [ ] Script `seed:prod:if-empty` y `CMD` del Dockerfile
-- [ ] `start_period` del healthcheck de `api` a 40 s
+- [x] `SeedService.isCatalogEmpty()` y flag `--if-empty` en `seed.command.ts`
+- [x] Script `seed:prod:if-empty` y `CMD` del Dockerfile
+- [x] `start_period` del healthcheck de `api` a 40 s
 
 ### Frontend / Infraestructura
-- [ ] `output: 'standalone'` en `next.config.ts`
-- [ ] `frontend/Dockerfile` y `frontend/.dockerignore`
-- [ ] Servicio `web` en `docker-compose.yml`
+- [x] `output: 'standalone'` en `next.config.ts`
+- [x] `frontend/Dockerfile` y `frontend/.dockerignore`
+- [x] Servicio `web` en `docker-compose.yml`
 
 ### Verificación
-- [ ] Primer arranque desde cero (proyecto compose temporal o volumen nuevo, sin tocar el volumen actual): db, api y web `(healthy)`; 109 productos; login en el Front
-- [ ] Reinicio: log "Catalog already loaded, skipping initial load" y sin reposición de productos
-- [ ] `npm run build`, `npm test` y `npm run test:e2e` siguen en verde en backend y frontend
+- [x] Primer arranque desde cero (proyecto compose temporal o volumen nuevo, sin tocar el volumen actual): db, api y web `(healthy)`; 109 productos; login en el Front
+- [x] Reinicio: log "Catalog already loaded, skipping initial load" y sin reposición de productos
+- [x] `npm run build`, `npm test` y `npm run test:e2e` siguen en verde en backend y frontend
 
 ### Tests
-- [ ] `seed.command` / `SeedService.isCatalogEmpty`: catálogo vacío → ejecuta la carga; con productos → la omite
+- [x] `seed.command` / `SeedService.isCatalogEmpty`: catálogo vacío → ejecuta la carga; con productos → la omite
 
 ### Entrega
-- [ ] README: arranque con un comando como opción principal; sin `.env` en el repo; decisión S12, E2.b′ y E2.d′
-- [ ] Cambio manual del `.env.example` raíz (usuario)
-- [ ] Prompt/plan registrado en `ia/`
-- [ ] Commit(s) Conventional Commits en inglés
-- [ ] Actualizar estado spec: `status: IMPLEMENTED`
+- [x] README: arranque con un comando como opción principal; sin `.env` en el repo; decisión S12, E2.b′ y E2.d′
+- [x] Cambio manual del `.env.example` raíz (usuario)
+- [x] Prompt/plan registrado en `ia/`
+- [x] Commit(s) Conventional Commits en inglés
+- [x] Actualizar estado spec: `status: IMPLEMENTED`
