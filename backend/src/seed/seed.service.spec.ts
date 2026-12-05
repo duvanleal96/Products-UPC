@@ -32,7 +32,8 @@ function makeRow(overrides: Partial<ValidatedRow> = {}): ValidatedRow {
 
 describe('SeedService', () => {
   let service: SeedService;
-  let dataSource: jest.Mocked<Pick<DataSource, 'transaction'>>;
+  let dataSource: jest.Mocked<Pick<DataSource, 'transaction' | 'query'>>;
+  let dataSourceQuery: jest.Mock;
   let queryBuilder: {
     insert: jest.Mock;
     into: jest.Mock;
@@ -93,11 +94,13 @@ describe('SeedService', () => {
       createQueryBuilder: jest.fn(() => queryBuilder),
     } as unknown as EntityManager;
 
+    dataSourceQuery = jest.fn();
     dataSource = {
+      query: dataSourceQuery,
       transaction: jest.fn((cb: (m: EntityManager) => Promise<unknown>) =>
         cb(manager),
       ),
-    } as unknown as jest.Mocked<Pick<DataSource, 'transaction'>>;
+    } as unknown as jest.Mocked<Pick<DataSource, 'transaction' | 'query'>>;
 
     const settings: Record<string, string> = {
       CSV_PATH,
@@ -115,6 +118,35 @@ describe('SeedService', () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  describe('isCatalogEmpty', () => {
+    it('should return true when the products existence query reports exists=false', async () => {
+      // GIVEN
+      dataSourceQuery.mockResolvedValue([{ exists: false }]);
+
+      // WHEN
+      const result = await service.isCatalogEmpty();
+
+      // THEN
+      expect(result).toBe(true);
+      expect(dataSourceQuery).toHaveBeenCalledTimes(1);
+      expect(dataSourceQuery).toHaveBeenCalledWith(
+        expect.stringContaining('FROM products'),
+      );
+    });
+
+    it('should return false when the products existence query reports exists=true', async () => {
+      // GIVEN
+      dataSourceQuery.mockResolvedValue([{ exists: true }]);
+
+      // WHEN
+      const result = await service.isCatalogEmpty();
+
+      // THEN
+      expect(result).toBe(false);
+      expect(dataSourceQuery).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe('resolveDuplicates', () => {
