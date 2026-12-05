@@ -29,6 +29,11 @@
 | 8 | Spec HU-01: cargar filas válidas y registrar las inválidas en `import_errors` (D4) | **Aceptado** | Ningún registro se pierde sin violar las reglas de negocio |
 | 9 | Spec HU-01: contraseñas con bcrypt en vez de legibles (S4) | **Aceptado** | Texto plano es un riesgo de seguridad; se documenta la desviación |
 | 10 | Spec HU-01: carga solo por comando, sin `POST /load` público (S11) | **Aceptado** | El enunciado lo permite y evita un endpoint destructivo sin auth |
+| 11 | Agente backend: `@nestjs/cli@latest` generó Nest 12 (ESM, Vitest, oxlint) | **Modificado por el propio agente**: regeneró con Nest 11 + Jest | Las reglas del proyecto fijan Nest 11 + Jest; el agente detectó el conflicto en vez de seguir |
+| 12 | Agente backend: instaló `@nestjs/config@12` | **Corregido por mí** → `@nestjs/config@4` | La v12 es solo ESM: los tests no cargaban y la API no arrancaría en Node 20 (en Node 25 funcionaba por casualidad) |
+| 13 | Agente backend: afirmó que `backend/dist` estaba ignorado | **Corregido** → `.gitignore` con patrones no anclados | `/dist` solo ignoraba la raíz; se habrían subido artefactos de build |
+| 14 | Agente backend: registraba advertencias antes del último filtro de rechazo | **Corregido** | Una fila podía quedar como REJECTED y WARNING a la vez |
+| 15 | Agente de tests: 38 tests unitarios | **Aceptado con ajustes** (formato Prettier y tipado de un mock) | El agente no puede ejecutar comandos; al correrlos aparecieron errores de lint |
 
 ## Estructura
 

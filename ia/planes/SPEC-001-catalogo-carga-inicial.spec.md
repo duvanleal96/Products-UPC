@@ -1,6 +1,6 @@
 ---
 id: SPEC-001
-status: APPROVED
+status: IN_PROGRESS
 feature: catalogo-carga-inicial
 created: 2026-12-04
 updated: 2026-12-04
@@ -315,25 +315,25 @@ No aplica en esta HU.
 > Marcar `[x]` al completar. El Orchestrator monitorea este checklist.
 
 ### Base de proyecto
-- [ ] Copiar a la raíz `docker-compose.yml`, `data/productos.csv` y `.env.example` del paquete del reto
-- [ ] Crear proyecto NestJS en `backend/` (TypeScript strict, ESLint, Prettier, Jest)
-- [ ] `ConfigModule` global con validación de variables
-- [ ] `TypeOrmModule` + `src/database/data-source.ts` + scripts de migración
+- [x] Copiar a la raíz `docker-compose.yml`, `data/productos.csv` y `.env.example` del paquete del reto
+- [x] Crear proyecto NestJS en `backend/` (TypeScript strict, ESLint, Prettier, Jest)
+- [x] `ConfigModule` global con validación de variables
+- [x] `TypeOrmModule` + `src/database/data-source.ts` + scripts de migración
 
 ### Base de datos
-- [ ] Entidades `Category`, `SubCategory`, `Product`, `User`, `ImportError`
-- [ ] Migraciones reversibles generadas y aplicadas sobre el PostgreSQL del docker-compose
+- [x] Entidades `Category`, `SubCategory`, `Product`, `User`, `ImportError`
+- [x] Migraciones reversibles generadas y aplicadas sobre el PostgreSQL del docker-compose
 
 ### Backend (carga)
-- [ ] `CsvRowValidator` — validación + normalización + motivos
-- [ ] `SeedService.run()` — parseo, resolución de duplicados, upserts transaccionales, `import_errors`, resumen
-- [ ] `seed.command.ts` + script `npm run seed`
-- [ ] Verificado: primera carga 5 / 17 / 109 / 2 usuarios; segunda carga 0 insertados
+- [x] `CsvRowValidator` — validación + normalización + motivos
+- [x] `SeedService.run()` — parseo, resolución de duplicados, upserts transaccionales, `import_errors`, resumen
+- [x] `seed.command.ts` + script `npm run seed`
+- [x] Verificado: primera carga 5 / 17 / 109 / 2 usuarios; segunda carga 0 insertados
 
 ### Tests Backend (Jest)
-- [ ] `csv-row.validator.spec.ts` — cada motivo de la tabla (filas 102, 103, 104, 105, 107, 108, 109, 110, 112–118)
-- [ ] `seed.service.spec.ts` — resolución de duplicados (Id 2, Id 9/101) y armado del resumen con repositorios mockeados
-- [ ] Test de idempotencia (segunda corrida no inserta) con base de test o mocks
+- [x] `csv-row.validator.spec.ts` — cada motivo de la tabla (filas 102, 103, 104, 105, 107, 108, 109, 110, 112–118)
+- [x] `seed.service.spec.ts` — resolución de duplicados (Id 2, Id 9/101) y armado del resumen con repositorios mockeados
+- [x] Test de idempotencia (segunda corrida no inserta) con base de test o mocks
 
 ### Frontend
 - [ ] No aplica
@@ -346,6 +346,6 @@ No aplica en esta HU.
 - [ ] `/risk-identifier`
 - [ ] Decisiones D1, D4, S4, S11 copiadas a `README.md > Supuestos y decisiones`
 - [ ] README: cómo levantar la DB, aplicar migraciones y ejecutar `npm run seed` (con ejemplo de resumen)
-- [ ] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
-- [ ] Commit(s) Conventional Commits en inglés
+- [x] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
+- [x] Commit(s) Conventional Commits en inglés
 - [ ] Actualizar estado spec: `status: IMPLEMENTED`
