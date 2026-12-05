@@ -48,6 +48,7 @@
 | 27 | El agente backend añadió `stopAtFirstError` al `ValidationPipe` | **Aceptado** | Sin él, un campo vacío devolvía tres mensajes; ahora uno por campo |
 | 28 | Observaciones del agente de tests: columna "Acciones" y enlace "Ver" para el manager | **Descartadas** (no son errores) | HU-04 permite al manager consultar el detalle; solo se ocultan Editar y Eliminar |
 | 29 | Tests SPEC-003: 52 backend (unit + e2e) y 36 frontend | **Aceptado** | Ejecutados por mí: backend 80 unit + 38 e2e, frontend 63, todo en verde |
+| 30 | SPEC-004 (HU-E2): API en docker-compose con healthcheck en `/health`, migraciones al arrancar, carga del CSV a demanda, Front fuera de Docker | **Aceptado sin cambios** | La carga automática en cada arranque desharía eliminaciones hechas desde la app |
 
 ## Estructura
 
