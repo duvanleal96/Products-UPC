@@ -8,7 +8,7 @@ Aplicación full-stack que carga el catálogo de productos desde `data/productos
 | Front | Next.js 15 (App Router) | `frontend/` | 3001 |
 | Base de datos | PostgreSQL 16 (`docker-compose.yml`) | — | 5432 |
 
-> Estado: HU-01 (modelo y carga inicial) y HU-03 (autenticación) implementadas. HU-02 y HU-04 en curso.
+> Estado: historias obligatorias HU-01 a HU-04 implementadas, más el extra HU-E3 (selección dependiente). Pendiente: HU-E2 (`/health`).
 
 ## Requisitos
 
@@ -117,6 +117,48 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/auth/me
 | 403 | El rol no tiene permiso (p. ej. `manager` intentando escribir) |
 | 429 | Más de 5 intentos de login por minuto desde la misma IP |
 
+## API de productos y categorías
+
+Todas las rutas requieren `Authorization: Bearer <token>`. Las de escritura requieren rol `admin` (un `manager` recibe 403).
+
+| Método | Ruta | Rol | Respuesta |
+|--------|------|-----|-----------|
+| GET | `/products` | admin, manager | 200 lista completa. `?upcCode=XXXXXXXXXXXX` filtra por UPC exacto |
+| GET | `/products/:id` | admin, manager | 200 · 404 |
+| POST | `/products` | admin | 201 · 400 · 409 |
+| PUT / PATCH | `/products/:id` | admin | 200 · 400 · 404 · 409 |
+| DELETE | `/products/:id` | admin | 204 · 404 (es la que usa el Front) |
+| GET | `/products/:id/delete` | admin | 204 · 404 (alias del contrato del enunciado) |
+| GET | `/categories` | admin, manager | 200 `[{ "code": "BEB" }, …]` |
+| GET | `/categories/:categoryCode/subcategories` | admin, manager | 200 `[{ "code": "BEB-AGU", "categoryCode": "BEB" }, …]` · 404 |
+
+Ejemplos (con `TOKEN` de un admin, ver *Autenticación*):
+
+```bash
+# Crear (la auditoría la asigna el servidor)
+curl -X POST http://localhost:3000/products \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"upcCode":"123456789012","upcDescription":"Producto de prueba","categoryCode":"BEB","subCategoryCode":"BEB-AGU"}'
+# {"id":...,"upcCode":"123456789012",...,"dateAdded":"2026-12-05T02:03:47Z","addedBy":"admin@prueba.local",...}
+
+# Editar
+curl -X PUT http://localhost:3000/products/<id> \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"upcCode":"123456789012","upcDescription":"Nombre nuevo","categoryCode":"BEB","subCategoryCode":"BEB-AGU"}'
+
+# Eliminar
+curl -X DELETE http://localhost:3000/products/<id> -H "Authorization: Bearer $TOKEN"
+```
+
+Errores:
+
+| Código | Ejemplo de `message` |
+|--------|----------------------|
+| 400 | `["upcCode es obligatorio", "categoryCode es obligatorio"]`, `"La subcategoría LAC-LEC no pertenece a la categoría BEB"` |
+| 404 | `"El producto con id 999999 no existe"` |
+| 409 | `"El upcCode 010433218194 ya existe en el catálogo"` |
+| 500 | `"Error interno del servidor"` con `errorId` (el detalle queda en el log de la API) |
+
 ## Tests
 
 ```bash
@@ -159,7 +201,13 @@ El enunciado incluye requisitos que entran en conflicto con buenas prácticas o 
 | S6 | En crear, editar y eliminar el token va en el body | El token va **siempre** en `Authorization: Bearer`, en todos los métodos | Un único mecanismo estándar (RFC 6750) |
 | S9 | La API acepta peticiones desde cualquier origen | CORS limitado a `CORS_ORIGIN` (`http://localhost:3001`) | Reduce la superficie de ataque sin afectar al Front |
 | S10 | El token se guarda en `localStorage` | Se cumple. Mitigaciones: expiración de 1 h, acceso centralizado en `lib/session.ts`, sin `dangerouslySetInnerHTML` y Content-Security-Policy | Con `Authorization: Bearer` el token debe ser legible desde JavaScript, así que una cookie httpOnly no aplica |
-| — | (no pedido) | Límite de 5 intentos de login por minuto por IP | Protección básica contra fuerza bruta |
+| S7 | Eliminar con `GET /products/:id/delete` desde un enlace | El Front elimina con `DELETE /products/:id` tras un diálogo de confirmación. `GET /products/:id/delete` se mantiene como alias protegido (token + admin) solo por compatibilidad | Un GET no debe modificar datos: navegadores, proxies y herramientas lo tratan como seguro (prefetch, reintentos, caché) |
+| S8 | La respuesta de un error inesperado incluye el mensaje técnico completo | 500 con mensaje genérico y un `errorId`; el stack completo se registra en el log de la API con ese `errorId` | Soporte localiza el error con el `errorId` sin exponer SQL, rutas internas ni versiones |
+| D2 | El formulario envía `DateAdded`, `AddedBy`, `UpdatedDate` y `ModifiedBy` | La auditoría la asigna el servidor (reloj UTC y usuario del token). Si el cliente envía esos campos, se ignoran sin error. Al editar se muestran en solo lectura | Una auditoría controlada por el cliente se puede falsificar |
+| D3 | El Front descarga todo el listado para comprobar si el UPC existe | El Front consulta `GET /products?upcCode=` al salir del campo y antes de enviar; la garantía real es el índice único y el 409 de la API (también ante altas simultáneas) | No escala descargar todo y no evita la condición de carrera |
+| — | Validación de campos desconocidos en el body | Se descartan en silencio (`whitelist`) en lugar de responder 400 | Un cliente que siga el enunciado (con `token` o campos de auditoría en el body) no falla |
+| — | Listado "con todos los productos" | Se devuelven todos (109) con filtros en el Front, sin paginación de servidor | Lo pide el enunciado; la paginación queda como mejora futura |
+| — | (no pedido) Límite de 5 intentos de login por minuto por IP | Protección básica contra fuerza bruta |
 | S11 | Carga inicial como endpoint `POST /load` sin token | Carga solo por comando (`npm run seed`) | El enunciado permite script o comando; se evita un endpoint público que modifica datos |
 
 Otros supuestos:
