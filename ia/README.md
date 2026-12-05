@@ -39,6 +39,9 @@
 | 18 | Spec HU-03: token en `localStorage` (S10) | **Aceptado tras discutirlo**: pedí analizarlo; como el token debe ir en `Authorization: Bearer`, una cookie httpOnly no sirve. Se añadió CSP como mitigación | Con Bearer, JavaScript necesita leer el token; la defensa real es prevenir XSS y acotar la expiración |
 | 19 | Spec HU-03: token en el header para todos los métodos, no en el body (S6) | **Aceptado y reforzado**: decidí que siempre vaya en `Authorization: Bearer` | Un solo mecanismo estándar (RFC 6750) |
 | 20 | Spec HU-03: GET de login exacto + POST para el Front (S1), mensaje 401 único (S5), CORS restringido (S9), límite de intentos | **Aceptado** | Cumple el contrato evaluado sin exponer credenciales ni permitir enumeración de usuarios |
+| 21 | Agentes backend y frontend de HU-03 en paralelo | **Aceptado con correcciones**: el `.gitignore` de Next ignoraba `.env.example`; `postcss` vulnerable dentro de Next 15 (forcé 8.5.34 con `overrides`, `npm audit` 0); quité `jwt-decode` sin uso | Revisé el código e hice la prueba de integración API + Front con curl |
+| 22 | El agente backend eligió `@nestjs/jwt`/`@nestjs/passport` 11 en lugar de la última (12) | **Aceptado** | Esta vez el brief pedía verificar compatibilidad con Nest 11 y CommonJS (lección de la fila 12) |
+| 23 | Tests HU-03: 17 backend (unit + e2e con guards reales) y 23 frontend | **Aceptado** | Ejecutados por mí: todo en verde, sin errores de lint ni de tipos |
 
 ## Estructura
 

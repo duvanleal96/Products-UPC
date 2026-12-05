@@ -1,6 +1,6 @@
 ---
 id: SPEC-002
-status: APPROVED
+status: IN_PROGRESS
 feature: autenticacion
 created: 2026-12-04
 updated: 2026-12-04
@@ -291,46 +291,46 @@ Flujo de arranque: `AuthProvider` lee el token de `localStorage` y llama a `GET 
 > Marcar `[x]` al completar. El Orchestrator monitorea este checklist.
 
 ### Base de datos
-- [ ] Sin cambios de esquema (verificar que no haga falta migración)
+- [x] Sin cambios de esquema (verificar que no haga falta migración)
 
 ### Backend
-- [ ] `UsersService.findByUsername`
-- [ ] Decoradores `@Public`, `@Roles`, `@CurrentUser`
-- [ ] `JwtStrategy`, `JwtAuthGuard`, `RolesGuard`, `ThrottlerGuard` como `APP_GUARD`
-- [ ] `AuthService` (validación con tiempo constante y firma del token)
-- [ ] `AuthController` con `GET /auth/login`, `POST /auth/login` y `GET /auth/me`
-- [ ] `main.ts`: `ValidationPipe` global, CORS con `CORS_ORIGIN`
-- [ ] Validación de entorno: `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, sin romper `seed` ni migraciones
-- [ ] `backend/.env.example` actualizado
-- [ ] Verificado con curl: login 200 (GET y POST), 400, 401, `/auth/me` 200 y 401, header `X-Jwt-Secret` ignorado, 429 al sexto intento
+- [x] `UsersService.findByUsername`
+- [x] Decoradores `@Public`, `@Roles`, `@CurrentUser`
+- [x] `JwtStrategy`, `JwtAuthGuard`, `RolesGuard`, `ThrottlerGuard` como `APP_GUARD`
+- [x] `AuthService` (validación con tiempo constante y firma del token)
+- [x] `AuthController` con `GET /auth/login`, `POST /auth/login` y `GET /auth/me`
+- [x] `main.ts`: `ValidationPipe` global, CORS con `CORS_ORIGIN`
+- [x] Validación de entorno: `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, sin romper `seed` ni migraciones
+- [x] `backend/.env.example` actualizado
+- [x] Verificado con curl: login 200 (GET y POST), 400, 401, `/auth/me` 200 y 401, header `X-Jwt-Secret` ignorado, 429 al sexto intento
 
 ### Tests Backend (Jest)
-- [ ] `auth.service.spec.ts`: usuario válido → token con rol; contraseña incorrecta y usuario inexistente → mismo 401
-- [ ] `roles.guard.spec.ts`: sin `@Roles` → pasa; admin en ruta admin → pasa; manager en ruta admin → 403
-- [ ] `jwt-auth.guard.spec.ts`: ruta `@Public` → pasa sin token
-- [ ] `test/auth.e2e-spec.ts`: GET y POST login 200, 400, 401; `/auth/me` sin token 401, con token de otro secreto 401, con token válido 200
+- [x] `auth.service.spec.ts`: usuario válido → token con rol; contraseña incorrecta y usuario inexistente → mismo 401
+- [x] `roles.guard.spec.ts`: sin `@Roles` → pasa; admin en ruta admin → pasa; manager en ruta admin → 403
+- [x] `jwt-auth.guard.spec.ts`: ruta `@Public` → pasa sin token
+- [x] `test/auth.e2e-spec.ts`: GET y POST login 200, 400, 401; `/auth/me` sin token 401, con token de otro secreto 401, con token válido 200
 
 ### Frontend
-- [ ] Crear proyecto Next.js 15 en `frontend/` (TypeScript strict, ESLint, CSS Modules, Jest + RTL, puerto 3001)
-- [ ] `lib/env.ts`, `lib/session.ts`, `lib/api-client.ts`
-- [ ] `services/auth.service.ts`
-- [ ] `AuthProvider` + `useAuth`
-- [ ] `LoginForm`, `RequireAuth`, `Navbar` con sus CSS Modules
-- [ ] Páginas `/`, `/login`, `/products` (provisional)
-- [ ] `next.config.ts`: Content-Security-Policy y cabeceras de seguridad (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`) — decisión S10
-- [ ] `frontend/.env.example`
+- [x] Crear proyecto Next.js 15 en `frontend/` (TypeScript strict, ESLint, CSS Modules, Jest + RTL, puerto 3001)
+- [x] `lib/env.ts`, `lib/session.ts`, `lib/api-client.ts`
+- [x] `services/auth.service.ts`
+- [x] `AuthProvider` + `useAuth`
+- [x] `LoginForm`, `RequireAuth`, `Navbar` con sus CSS Modules
+- [x] Páginas `/`, `/login`, `/products` (provisional)
+- [x] `next.config.ts`: Content-Security-Policy y cabeceras de seguridad (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`) — decisión S10
+- [x] `frontend/.env.example`
 - [ ] Verificado en el navegador: login admin y manager, recarga mantiene la sesión, logout, acceso directo a `/products` sin sesión
 
 ### Tests Frontend (Jest + RTL)
-- [ ] `LoginForm`: valida campos obligatorios; muestra el error de la API
-- [ ] `useAuth` / `AuthProvider`: login guarda el token; logout lo borra; 401 en `/auth/me` limpia la sesión
-- [ ] `RequireAuth`: sin sesión redirige a `/login`
+- [x] `LoginForm`: valida campos obligatorios; muestra el error de la API
+- [x] `useAuth` / `AuthProvider`: login guarda el token; logout lo borra; 401 en `/auth/me` limpia la sesión
+- [x] `RequireAuth`: sin sesión redirige a `/login`
 
 ### QA y entrega
 - [ ] `/gherkin-case-generator`
 - [ ] `/risk-identifier`
-- [ ] Decisiones S1, S2, S3, S5, S6, S9, S10 y el throttle copiadas a `README.md > Supuestos y decisiones`
-- [ ] README: cómo levantar el Front y ejemplo de login con curl
-- [ ] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
-- [ ] Commit(s) Conventional Commits en inglés
+- [x] Decisiones S1, S2, S3, S5, S6, S9, S10 y el throttle copiadas a `README.md > Supuestos y decisiones`
+- [x] README: cómo levantar el Front y ejemplo de login con curl
+- [x] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
+- [x] Commit(s) Conventional Commits en inglés
 - [ ] Actualizar estado spec: `status: IMPLEMENTED`
