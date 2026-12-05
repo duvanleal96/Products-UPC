@@ -47,7 +47,10 @@ function sanitize(body: unknown): HealthCheckResult {
   };
   const strip = (group?: IndicatorGroup): HealthIndicatorResult =>
     Object.fromEntries(
-      Object.entries(group ?? {}).map(([name, value]) => [
+      // Nest's own 503 body has `error` as a string: only indicator objects count.
+      Object.entries(
+        group !== null && typeof group === 'object' ? group : {},
+      ).map(([name, value]) => [
         name,
         {
           status: value?.status === 'up' ? ('up' as const) : ('down' as const),
