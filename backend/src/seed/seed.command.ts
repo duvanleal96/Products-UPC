@@ -1,13 +1,13 @@
 import 'reflect-metadata';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from '../app.module';
+import { SeedAppModule } from './seed-app.module';
 import { SeedService } from './seed.service';
 import { formatSummary } from './seed-summary.formatter';
 
 async function bootstrap(): Promise<void> {
   const logger = new Logger('SeedCommand');
-  const app = await NestFactory.createApplicationContext(AppModule, {
+  const app = await NestFactory.createApplicationContext(SeedAppModule, {
     logger: ['error', 'warn', 'log'],
   });
   try {

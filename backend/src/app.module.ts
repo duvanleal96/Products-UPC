@@ -1,8 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { validateEnv } from './config/env.validation';
+import { validateApiEnv } from './config/env.validation';
 import { buildTypeOrmOptions } from './config/typeorm.config';
+import { AuthModule } from './auth/auth.module';
 import { CatalogModule } from './catalog/catalog.module';
 import { ProductsModule } from './products/products.module';
 import { UsersModule } from './users/users.module';
@@ -13,7 +14,7 @@ import { SeedModule } from './seed/seed.module';
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env'],
-      validate: validateEnv,
+      validate: validateApiEnv,
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
@@ -23,6 +24,7 @@ import { SeedModule } from './seed/seed.module';
     CatalogModule,
     ProductsModule,
     UsersModule,
+    AuthModule,
     SeedModule,
   ],
 })
