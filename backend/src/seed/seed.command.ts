@@ -11,7 +11,12 @@ async function bootstrap(): Promise<void> {
     logger: ['error', 'warn', 'log'],
   });
   try {
-    const summary = await app.get(SeedService).run();
+    const seed = app.get(SeedService);
+    if (process.argv.includes('--if-empty') && !(await seed.isCatalogEmpty())) {
+      logger.log('Catalog already loaded, skipping initial load');
+      return;
+    }
+    const summary = await seed.run();
     logger.log(`\n${formatSummary(summary)}`);
   } finally {
     await app.close();

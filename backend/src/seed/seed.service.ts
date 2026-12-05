@@ -36,6 +36,14 @@ export class SeedService {
     private readonly validator: CsvRowValidator,
   ) {}
 
+  /** True when `products` has no rows (used by the conditional initial load). */
+  async isCatalogEmpty(): Promise<boolean> {
+    const result = await this.dataSource.query<Array<{ exists: boolean }>>(
+      'SELECT EXISTS (SELECT 1 FROM products) AS "exists"',
+    );
+    return !result[0].exists;
+  }
+
   async run(): Promise<SeedSummary> {
     const csvPath = resolve(
       process.cwd(),
