@@ -60,6 +60,7 @@
 | 39 | Agentes de SPEC-005 (seed `--if-empty`, Front en Docker, servicio `web`) | **Aceptado con 2 correcciones mías** tras simular al evaluador (clonar el repo en limpio y `docker compose up -d --build`) | Los agentes probaron por separado; la prueba integrada encontró lo que ninguno vio |
 | 40 | `frontend/public/` vacía | **Corregido**: el Dockerfile crea la carpeta | Git no versiona carpetas vacías: en un clon limpio el build del Front fallaba (en mi máquina funcionaba) |
 | 41 | Healthcheck del Front con `localhost` | **Corregido** → `127.0.0.1` | En alpine `localhost` resuelve a `::1` y Next escucha solo en IPv4: el Front servía pero figuraba `(unhealthy)` |
+| 42 | SPEC-006: rediseño visual con tokens, iconos SVG propios, login en dos columnas, contraseña visible y aviso de Bloq Mayús, sin dependencias nuevas ni credenciales de demo en la UI | **Aceptado** (pedido mío: "el diseño es muy sencillo, la contraseña debe poderse ver") | Mejora la experiencia sin tocar contratos ni reglas de negocio |
 
 ## Estructura
 
