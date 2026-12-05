@@ -14,7 +14,8 @@ yarn-error.log*
 lerna-debug.log*
 
 # dotenv environment variable files
-.env
+# `.env` files ARE committed on purpose: the challenge requires the evaluator
+# to run the project without configuration. They only hold demo values.
 .env.development
 .env.test
 .env.production
