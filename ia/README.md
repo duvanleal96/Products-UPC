@@ -42,6 +42,8 @@
 | 21 | Agentes backend y frontend de HU-03 en paralelo | **Aceptado con correcciones**: el `.gitignore` de Next ignoraba `.env.example`; `postcss` vulnerable dentro de Next 15 (forcé 8.5.34 con `overrides`, `npm audit` 0); quité `jwt-decode` sin uso | Revisé el código e hice la prueba de integración API + Front con curl |
 | 22 | El agente backend eligió `@nestjs/jwt`/`@nestjs/passport` 11 en lugar de la última (12) | **Aceptado** | Esta vez el brief pedía verificar compatibilidad con Nest 11 y CommonJS (lección de la fila 12) |
 | 23 | Tests HU-03: 17 backend (unit + e2e con guards reales) y 23 frontend | **Aceptado** | Ejecutados por mí: todo en verde, sin errores de lint ni de tipos |
+| 24 | Spec HU-02/HU-04/HU-E3 unidas en SPEC-003 | **Aceptado** | Comparten endpoints y pantallas; separarlas duplicaba trabajo |
+| 25 | SPEC-003: `DELETE /products/:id` en el Front y `GET /:id/delete` solo como alias (S7); 500 genérico con `errorId` (S8); auditoría asignada por el servidor (D2); verificación de UPC con `GET /products?upcCode=` (D3); descartar campos desconocidos | **Aceptado sin cambios** | Corrigen las trampas manteniendo compatibilidad con el contrato del enunciado |
 
 ## Estructura
 
