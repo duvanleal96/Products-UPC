@@ -8,7 +8,7 @@ Aplicación full-stack que carga el catálogo de productos desde `data/productos
 | Front | Next.js 15 (App Router) | `frontend/` | 3001 |
 | Base de datos | PostgreSQL 16 (`docker-compose.yml`) | — | 5432 |
 
-> Estado: historias obligatorias HU-01 a HU-04 implementadas, más el extra HU-E3 (selección dependiente). Pendiente: HU-E2 (`/health`).
+> Estado: historias obligatorias HU-01 a HU-04 y extras HU-E1 (tests), HU-E2 (`/health`) y HU-E3 (selección dependiente) implementados.
 
 ## Requisitos
 
@@ -18,9 +18,23 @@ Aplicación full-stack que carga el catálogo de productos desde `data/productos
 
 ## Puesta en marcha
 
+Hay dos formas de levantar el proyecto. En ambas el Front se ejecuta con `npm`.
+
+### Opción A — Base de datos y API con Docker (recomendada para evaluar)
+
+```bash
+docker compose up -d --build       # PostgreSQL + API; la API aplica las migraciones al arrancar
+docker compose ps                  # db y api deben aparecer (healthy)
+docker compose exec api npm run seed:prod   # carga inicial del CSV
+
+cd frontend && npm install && npm run dev   # Front en http://localhost:3001
+```
+
+### Opción B — API en local
+
 ```bash
 # 1. Base de datos
-docker compose up -d
+docker compose up -d db
 docker compose ps                  # el servicio db debe estar (healthy)
 
 # 2. API: dependencias, esquema y carga inicial
@@ -63,7 +77,7 @@ docker exec prueba-upc-db psql -U prueba -d productos_upc \
   -c "select line_number, source_id, severity, reason from import_errors order by line_number"
 ```
 
-Reiniciar desde cero: `docker compose down -v && docker compose up -d`, y luego `npm run migration:run && npm run seed`.
+Reiniciar desde cero: `docker compose down -v` (borra los datos) y repetir la puesta en marcha.
 
 ## Variables de entorno
 
@@ -85,6 +99,16 @@ Reiniciar desde cero: `docker compose down -v && docker compose up -d`, y luego 
 |---------|-----------|-----|----------|
 | `admin@prueba.local` | `Admin123!` | admin | Consultar, crear, editar y eliminar |
 | `manager@prueba.local` | `Manager123!` | manager | Solo consultar |
+
+## Salud del sistema
+
+`GET /health` es público (no requiere token) y reporta el estado de la API y de la base de datos. Es el healthcheck del servicio `api` en `docker-compose.yml`.
+
+```bash
+curl -i http://localhost:3000/health
+# 200 {"status":"ok","info":{"database":{"status":"up"}},...}
+# 503 {"status":"error","error":{"database":{"status":"down"}},...}  (base de datos caída)
+```
 
 ## Autenticación
 
@@ -207,6 +231,11 @@ El enunciado incluye requisitos que entran en conflicto con buenas prácticas o 
 | D3 | El Front descarga todo el listado para comprobar si el UPC existe | El Front consulta `GET /products?upcCode=` al salir del campo y antes de enviar; la garantía real es el índice único y el 409 de la API (también ante altas simultáneas) | No escala descargar todo y no evita la condición de carrera |
 | — | Validación de campos desconocidos en el body | Se descartan en silencio (`whitelist`) en lugar de responder 400 | Un cliente que siga el enunciado (con `token` o campos de auditoría en el body) no falla |
 | — | Listado "con todos los productos" | Se devuelven todos (109) con filtros en el Front, sin paginación de servidor | Lo pide el enunciado; la paginación queda como mejora futura |
+| E2.a | `/health` "usado como healthcheck en docker-compose" | La API se añadió a `docker-compose.yml` con healthcheck en `/health`; se puede seguir ejecutando en local (opción B) | Cumple el criterio y permite levantar base de datos y API con un comando |
+| E2.b | Carga inicial al arrancar el contenedor | Al arrancar solo se aplican las migraciones; la carga del CSV se ejecuta a demanda (`seed:prod`) | Si la carga corriera en cada arranque, los productos eliminados desde la app volverían a aparecer |
+| E2.c | `/health` público | Sin token, pero solo expone `up`/`down` por dependencia, sin mensajes internos ni versiones | Los orquestadores lo consultan sin credenciales |
+| E2.d | Front en Docker | No se dockeriza el Front | HU-E2 solo pide el healthcheck de la API |
+| E2.e | Valores de demo en `docker-compose.yml` | Son valores por defecto (`${JWT_SECRET:-...}`) que `.env` puede sobrescribir | El reto exige levantar sin configurar nada |
 | — | (no pedido) Límite de 5 intentos de login por minuto por IP | Protección básica contra fuerza bruta |
 | S11 | Carga inicial como endpoint `POST /load` sin token | Carga solo por comando (`npm run seed`) | El enunciado permite script o comando; se evita un endpoint público que modifica datos |
 
@@ -215,6 +244,12 @@ Otros supuestos:
 - `UpcDescription` no es obligatorio (el enunciado solo exige UpcCode, CategoryCode y SubCategoryCode).
 - El `Id` del CSV no es una clave: hay `Id` repetidos con productos distintos (Id 50). La clave natural del producto es el UPC.
 - Los códigos de Categoría y SubCategoría se normalizan a mayúsculas y la SubCategoría debe empezar por `<CategoryCode>-`.
+
+## Calidad y riesgos
+
+- Escenarios Gherkin, matriz de riesgos y huecos de cobertura: [`docs/output/qa/`](docs/output/qa/README.md).
+- Las suites de backend y frontend se verificaron también en **Node 22** (contenedor `node:22-alpine`).
+- `npm audit` del backend reporta 3 vulnerabilidades moderadas en `glob`/`minimatch`, dependencias de TypeORM 0.3 usadas solo para localizar los archivos de migraciones (sin entrada del usuario). Corregirlas exige TypeORM 1.x, que requiere Node ≥ 20.19; se aceptan como riesgo documentado. El Front reporta 0 vulnerabilidades.
 
 ## Uso de IA
 
