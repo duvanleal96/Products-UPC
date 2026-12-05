@@ -1,6 +1,6 @@
 ---
 id: SPEC-004
-status: APPROVED
+status: IN_PROGRESS
 feature: monitoreo-salud
 created: 2026-12-04
 updated: 2026-12-04
@@ -193,23 +193,23 @@ No aplica. El Front se sigue ejecutando con `npm run dev` (ver decisiones).
 ## 3. LISTA DE TAREAS
 
 ### Backend
-- [ ] `@nestjs/terminus` + `HealthModule` + `HealthController` (público, sin throttle)
-- [ ] Scripts `migration:run:prod` y `seed:prod`
-- [ ] Verificado con curl: 200 con la base arriba, 503 con la base detenida, sin token, sin 429 tras muchas llamadas
+- [x] `@nestjs/terminus` + `HealthModule` + `HealthController` (público, sin throttle)
+- [x] Scripts `migration:run:prod` y `seed:prod`
+- [x] Verificado con curl: 200 con la base arriba, 503 con la base detenida, sin token, sin 429 tras muchas llamadas
 
 ### Infraestructura
-- [ ] `backend/Dockerfile` multi-stage con usuario no root
-- [ ] `backend/.dockerignore`
-- [ ] Servicio `api` en `docker-compose.yml` con `depends_on: service_healthy` y healthcheck
-- [ ] Verificado: `docker compose up -d --build` → db y api `(healthy)`; `docker compose exec api npm run seed:prod` → 5 / 17 / 109; login desde el Front local contra la API en Docker
+- [x] `backend/Dockerfile` multi-stage con usuario no root
+- [x] `backend/.dockerignore`
+- [x] Servicio `api` en `docker-compose.yml` con `depends_on: service_healthy` y healthcheck
+- [x] Verificado: `docker compose up -d --build` → db y api `(healthy)`; `docker compose exec api npm run seed:prod` → 5 / 17 / 109; login desde el Front local contra la API en Docker
 
 ### Tests Backend (Jest)
-- [ ] `health.controller.spec.ts`: base arriba → ok; indicador que falla → 503 sin detalle interno
-- [ ] `test/health.e2e-spec.ts`: `/health` sin token no responde 401
+- [x] `health.controller.spec.ts`: base arriba → ok; indicador que falla → 503 sin detalle interno
+- [x] `test/health.e2e-spec.ts`: `/health` sin token no responde 401
 
 ### QA y entrega
-- [ ] README: opción "todo con Docker", healthcheck y carga dentro del contenedor
-- [ ] Decisiones E2.a–E2.e en `README.md > Supuestos y decisiones`
-- [ ] Prompt/plan registrado en `ia/`
-- [ ] Commit(s) Conventional Commits en inglés
+- [x] README: opción "todo con Docker", healthcheck y carga dentro del contenedor
+- [x] Decisiones E2.a–E2.e en `README.md > Supuestos y decisiones`
+- [x] Prompt/plan registrado en `ia/`
+- [x] Commit(s) Conventional Commits en inglés
 - [ ] Actualizar estado spec: `status: IMPLEMENTED`

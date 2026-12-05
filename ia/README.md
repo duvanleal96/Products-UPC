@@ -49,6 +49,11 @@
 | 28 | Observaciones del agente de tests: columna "Acciones" y enlace "Ver" para el manager | **Descartadas** (no son errores) | HU-04 permite al manager consultar el detalle; solo se ocultan Editar y Eliminar |
 | 29 | Tests SPEC-003: 52 backend (unit + e2e) y 36 frontend | **Aceptado** | Ejecutados por mí: backend 80 unit + 38 e2e, frontend 63, todo en verde |
 | 30 | SPEC-004 (HU-E2): API en docker-compose con healthcheck en `/health`, migraciones al arrancar, carga del CSV a demanda, Front fuera de Docker | **Aceptado sin cambios** | La carga automática en cada arranque desharía eliminaciones hechas desde la app |
+| 31 | Agente backend SPEC-004: terminus 11 (no 12), Dockerfile multi-stage, servicio `api` con healthcheck | **Aceptado** | Verificado: db y api `(healthy)`, 503 y `(unhealthy)` con la base detenida, recuperación automática |
+| 32 | Agente de tests de `/health` detectó un defecto en `sanitize()` (503 con texto) | **Corregido por mí** | No filtraba información, pero devolvía un cuerpo deformado |
+| 33 | Agente QA: Gherkin y matriz de riesgos | **Aceptado con correcciones** (totales de escenarios, una fila de cobertura, archivo temporal) | El agente no tiene herramienta de edición y dejó sus propias erratas documentadas |
+| 34 | Riesgo de la matriz "desarrollado en Node 25, evaluado en 20/22" | **Verificado** ejecutando todas las suites y builds en `node:22-alpine` | Mi primer intento falló porque no copié `data/` al contenedor; no era un problema del código |
+| 35 | `npm audit` backend: 3 moderadas en glob/minimatch (TypeORM 0.3) | **Aceptado como riesgo documentado** | La corrección exige TypeORM 1.x (Node ≥ 20.19); solo afecta la búsqueda de archivos de migraciones |
 
 ## Estructura
 
