@@ -10,6 +10,22 @@ Aplicación full-stack que carga el catálogo de productos desde `data/productos
 
 > Estado: historias obligatorias HU-01 a HU-04 y extras HU-E1 (tests), HU-E2 (`/health`) y HU-E3 (selección dependiente) implementados.
 
+## Capturas
+
+| Login (contraseña visible) | Listado (admin) |
+|---|---|
+| ![Login](docs/screenshots/login.png) | ![Listado admin](docs/screenshots/products-admin.png) |
+| **Listado (manager, solo lectura)** | **Detalle** |
+| ![Listado manager](docs/screenshots/products-manager.png) | ![Detalle](docs/screenshots/product-detail.png) |
+| **Formulario** | **Confirmación de eliminación** |
+| ![Formulario](docs/screenshots/product-form.png) | ![Eliminar](docs/screenshots/delete-dialog.png) |
+
+<details><summary>Vista móvil</summary>
+
+![Móvil](docs/screenshots/products-mobile.png)
+
+</details>
+
 ## Requisitos
 
 - Docker Desktop (o Docker Engine + Compose v2). Con esto basta para la opción A.
