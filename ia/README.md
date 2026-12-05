@@ -63,6 +63,7 @@
 | 42 | SPEC-006: rediseño visual con tokens, iconos SVG propios, login en dos columnas, contraseña visible y aviso de Bloq Mayús, sin dependencias nuevas ni credenciales de demo en la UI | **Aceptado** (pedido mío: "el diseño es muy sencillo, la contraseña debe poderse ver") | Mejora la experiencia sin tocar contratos ni reglas de negocio |
 | 43 | Agente de rediseño (SPEC-006) | **Aceptado con 2 ajustes míos** tras revisar capturas reales | Iniciales del avatar tomaban la "l" de `.local` ("AL" → "AD"); tarjetas de resumen ocupaban toda la pantalla en móvil |
 | 44 | Verificación visual | **Capturas automáticas con Playwright en Docker** (escritorio, manager y móvil), antes y después | La IA no tiene navegador; las capturas permitieron revisar el resultado. Un aparente error del diálogo resultó ser la captura tomada a mitad de la animación: lo comprobé antes de "corregir" nada |
+| 45 | Verificación manual en el navegador (login, sesión, CRUD como admin, solo lectura como manager) | **Realizada por mí** | Cierra SPEC-002 y SPEC-003 |
 
 ## Estructura
 

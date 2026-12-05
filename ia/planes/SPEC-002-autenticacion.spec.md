@@ -1,6 +1,6 @@
 ---
 id: SPEC-002
-status: IN_PROGRESS
+status: IMPLEMENTED
 feature: autenticacion
 created: 2026-12-04
 updated: 2026-12-04
@@ -319,7 +319,7 @@ Flujo de arranque: `AuthProvider` lee el token de `localStorage` y llama a `GET 
 - [x] Páginas `/`, `/login`, `/products` (provisional)
 - [x] `next.config.ts`: Content-Security-Policy y cabeceras de seguridad (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`) — decisión S10
 - [x] `frontend/.env.example`
-- [ ] Verificado en el navegador: login admin y manager, recarga mantiene la sesión, logout, acceso directo a `/products` sin sesión
+- [x] Verificado en el navegador: login admin y manager, recarga mantiene la sesión, logout, acceso directo a `/products` sin sesión
 
 ### Tests Frontend (Jest + RTL)
 - [x] `LoginForm`: valida campos obligatorios; muestra el error de la API
@@ -333,4 +333,4 @@ Flujo de arranque: `AuthProvider` lee el token de `localStorage` y llama a `GET 
 - [x] README: cómo levantar el Front y ejemplo de login con curl
 - [x] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
 - [x] Commit(s) Conventional Commits en inglés
-- [ ] Actualizar estado spec: `status: IMPLEMENTED`
+- [x] Actualizar estado spec: `status: IMPLEMENTED`

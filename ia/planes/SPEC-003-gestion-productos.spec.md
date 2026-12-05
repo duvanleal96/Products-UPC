@@ -1,6 +1,6 @@
 ---
 id: SPEC-003
-status: IN_PROGRESS
+status: IMPLEMENTED
 feature: gestion-productos
 created: 2026-12-04
 updated: 2026-12-04
@@ -421,7 +421,7 @@ Todas requieren `Authorization: Bearer <token>`.
 - [x] `useProducts`, `useProduct`, `useCategories`
 - [x] `ProductTable`, `ProductFilters`, `ProductForm`, `ConfirmDialog`, `Notice` + CSS Modules
 - [x] Páginas `/products`, `/products/new`, `/products/[id]`, `/products/[id]/edit`
-- [ ] Verificado en el navegador como admin (crear, editar, eliminar, UPC duplicado, selects dependientes) y como manager (sin acciones, acceso directo a /new bloqueado)
+- [x] Verificado en el navegador como admin (crear, editar, eliminar, UPC duplicado, selects dependientes) y como manager (sin acciones, acceso directo a /new bloqueado)
 
 ### Tests Frontend (Jest + RTL)
 - [x] `ProductForm`: campos obligatorios; UPC de 12 dígitos; UPC duplicado; cambiar Categoría limpia la SubCategoría
@@ -436,4 +436,4 @@ Todas requieren `Authorization: Bearer <token>`.
 - [x] README: endpoints de productos y categorías con ejemplos curl
 - [x] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
 - [x] Commit(s) Conventional Commits en inglés
-- [ ] Actualizar estado spec: `status: IMPLEMENTED`
+- [x] Actualizar estado spec: `status: IMPLEMENTED`

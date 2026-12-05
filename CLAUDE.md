@@ -108,8 +108,8 @@ Detalle y justificación en `README.md > Supuestos y decisiones` y en cada spec.
 | Spec | Feature | Estado |
 |------|---------|--------|
 | SPEC-001 | Catálogo y carga inicial (HU-01) | IMPLEMENTED |
-| SPEC-002 | Autenticación (HU-03) | IN_PROGRESS — falta verificación en navegador |
-| SPEC-003 | Productos, vista manager y selects dependientes (HU-02, HU-04, HU-E3) | IN_PROGRESS — falta verificación en navegador |
+| SPEC-002 | Autenticación (HU-03) | IMPLEMENTED |
+| SPEC-003 | Productos, vista manager y selects dependientes (HU-02, HU-04, HU-E3) | IMPLEMENTED |
 | SPEC-004 | `/health` y API en Docker (HU-E2) | IMPLEMENTED |
 | SPEC-005 | Arranque con un comando sin `.env` versionados | IMPLEMENTED |
 | SPEC-006 | Rediseño visual y contraseña visible | IMPLEMENTED |
