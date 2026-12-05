@@ -112,6 +112,7 @@ Detalle y justificación en `README.md > Supuestos y decisiones` y en cada spec.
 | SPEC-003 | Productos, vista manager y selects dependientes (HU-02, HU-04, HU-E3) | IN_PROGRESS — falta verificación en navegador |
 | SPEC-004 | `/health` y API en Docker (HU-E2) | IMPLEMENTED |
 | SPEC-005 | Arranque con un comando sin `.env` versionados | IMPLEMENTED |
+| SPEC-006 | Rediseño visual y contraseña visible | IMPLEMENTED |
 
 ## Comandos
 
@@ -133,7 +134,7 @@ cd frontend && npm install && npm run dev     # Front :3001
 
 # Calidad
 cd backend && npm test && npm run test:e2e && npm run lint    # 92 unit + 42 e2e
-cd frontend && npm test && npm run lint && npx tsc --noEmit    # 63 tests
+cd frontend && npm test && npm run lint && npx tsc --noEmit    # 87 tests
 curl http://localhost:3000/health             # 200 / 503
 ```
 

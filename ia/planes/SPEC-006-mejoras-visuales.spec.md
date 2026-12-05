@@ -1,6 +1,6 @@
 ---
 id: SPEC-006
-status: IN_PROGRESS
+status: IMPLEMENTED
 feature: mejoras-visuales
 created: 2026-12-04
 updated: 2026-12-04
@@ -195,25 +195,25 @@ Colores de insignia por categoría (`BEB` azul, `LAC` cian, `SNK` ámbar, `LIM` 
 ## 3. LISTA DE TAREAS
 
 ### Frontend
-- [ ] Tokens y estilos base en `globals.css` (incluido foco visible y movimiento reducido)
-- [ ] `Icon`, `PasswordInput`, `CategoryBadge`, `StatCards`
-- [ ] Login en dos columnas con `PasswordInput` y aviso de Bloq Mayús
-- [ ] `Navbar` con avatar e insignia de rol
-- [ ] Listado: resumen, filtros, tabla, esqueleto, estado vacío, tarjetas en móvil
-- [ ] Detalle y formulario por secciones; contador de caracteres
-- [ ] `ConfirmDialog` y `Notice` restilizados
-- [ ] `npm run build`, `npm run lint`, `npx tsc --noEmit`
-- [ ] Verificación visual en el navegador (escritorio y móvil, admin y manager)
+- [x] Tokens y estilos base en `globals.css` (incluido foco visible y movimiento reducido)
+- [x] `Icon`, `PasswordInput`, `CategoryBadge`, `StatCards`
+- [x] Login en dos columnas con `PasswordInput` y aviso de Bloq Mayús
+- [x] `Navbar` con avatar e insignia de rol
+- [x] Listado: resumen, filtros, tabla, esqueleto, estado vacío, tarjetas en móvil
+- [x] Detalle y formulario por secciones; contador de caracteres
+- [x] `ConfirmDialog` y `Notice` restilizados
+- [x] `npm run build`, `npm run lint`, `npx tsc --noEmit`
+- [x] Verificación visual en el navegador (escritorio y móvil, admin y manager)
 
 ### Tests Frontend (Jest + RTL)
-- [ ] `PasswordInput`: mostrar y ocultar (type y aria-pressed); el botón no envía el formulario; aviso de Bloq Mayús
-- [ ] `StatCards`: totales correctos
-- [ ] `CategoryBadge`: clase por categoría y fallback
-- [ ] Los 63 tests existentes siguen pasando
+- [x] `PasswordInput`: mostrar y ocultar (type y aria-pressed); el botón no envía el formulario; aviso de Bloq Mayús
+- [x] `StatCards`: totales correctos
+- [x] `CategoryBadge`: clase por categoría y fallback
+- [x] Los 63 tests existentes siguen pasando
 
 ### Entrega
-- [ ] Reconstruir la imagen `web` y verificar con `docker compose up -d --build web`
-- [ ] README: sin cambios funcionales; capturas opcionales
-- [ ] Prompt/plan registrado en `ia/`
-- [ ] Commit(s) Conventional Commits en inglés
-- [ ] Actualizar estado spec: `status: IMPLEMENTED`
+- [x] Reconstruir la imagen `web` y verificar con `docker compose up -d --build web`
+- [x] README: sin cambios funcionales; capturas opcionales
+- [x] Prompt/plan registrado en `ia/`
+- [x] Commit(s) Conventional Commits en inglés
+- [x] Actualizar estado spec: `status: IMPLEMENTED`
