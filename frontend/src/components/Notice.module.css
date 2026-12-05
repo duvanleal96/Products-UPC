@@ -1,0 +1,18 @@
+.success,
+.error {
+  margin: 0 0 1rem;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
+.success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.error {
+  color: var(--color-error);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
