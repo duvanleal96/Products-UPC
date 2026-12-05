@@ -38,6 +38,26 @@ describe('LoginForm', () => {
     expect(onSubmit.mock.calls[0][0]).toEqual({ username: 'admin', password: 'secret123' });
   });
 
+  it('should keep the typed password and submit it after toggling visibility', async () => {
+    // GIVEN
+    const onSubmit = jest.fn();
+    render(<LoginForm onSubmit={onSubmit} />);
+    await userEvent.type(screen.getByLabelText('Usuario'), 'admin');
+    await userEvent.type(screen.getByLabelText('Contraseña'), 'secret123');
+
+    // WHEN
+    await userEvent.click(screen.getByRole('button', { name: 'Mostrar contraseña' }));
+    const visible = screen.getByLabelText('Contraseña');
+    await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
+
+    // THEN
+    expect(visible).toHaveAttribute('type', 'text');
+    expect(visible).toHaveValue('secret123');
+    await screen.findByRole('button', { name: 'Ingresar' });
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0][0]).toEqual({ username: 'admin', password: 'secret123' });
+  });
+
   it('should render the API error passed via props with role alert', () => {
     // GIVEN
     const message = 'Credenciales inválidas';
