@@ -24,7 +24,7 @@
 | 3 | TypeORM como ORM y CSS Modules en el Front | **Aceptado** | Integración oficial con NestJS; cero configuración en Next.js |
 | 4 | Mensajes de commit en español | **Modificado** → inglés | Decisión propia: todo el historial en inglés |
 | 5 | Commit con la identidad git global | **Modificado** → identidad local del repo (`duvanleal96`) | La cuenta de entrega es la personal |
-| 6 | Push hecho por la IA | **Descartado** → push manual | Se mantuvo la regla que impide a los agentes hacer `git push` |
+| 6 | Push hecho por la IA | **Modificado**: primero manual; luego yo quité la regla `Bash(git push *)` para que la IA suba commits cuando se lo pida | Agilidad durante la prueba; el push sigue siendo solo a pedido explícito. Claude Code bloqueó que la IA quitara la regla por sí misma (no puede ampliar sus propios permisos), así que el cambio lo hice yo |
 | 7 | Spec HU-01: UPC como texto `char(12)` en lugar de numérico (D1) | **Aceptado** | Un numérico pierde el cero de `010433218194` |
 | 8 | Spec HU-01: cargar filas válidas y registrar las inválidas en `import_errors` (D4) | **Aceptado** | Ningún registro se pierde sin violar las reglas de negocio |
 | 9 | Spec HU-01: contraseñas con bcrypt en vez de legibles (S4) | **Aceptado** | Texto plano es un riesgo de seguridad; se documenta la desviación |
