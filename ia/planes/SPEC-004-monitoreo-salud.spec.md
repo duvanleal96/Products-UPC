@@ -1,6 +1,6 @@
 ---
 id: SPEC-004
-status: IN_PROGRESS
+status: IMPLEMENTED
 feature: monitoreo-salud
 created: 2026-12-04
 updated: 2026-12-04
@@ -212,4 +212,4 @@ No aplica. El Front se sigue ejecutando con `npm run dev` (ver decisiones).
 - [x] Decisiones E2.a–E2.e en `README.md > Supuestos y decisiones`
 - [x] Prompt/plan registrado en `ia/`
 - [x] Commit(s) Conventional Commits en inglés
-- [ ] Actualizar estado spec: `status: IMPLEMENTED`
+- [x] Actualizar estado spec: `status: IMPLEMENTED`

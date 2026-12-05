@@ -1,6 +1,6 @@
 ---
 id: SPEC-001
-status: IN_PROGRESS
+status: IMPLEMENTED
 feature: catalogo-carga-inicial
 created: 2026-12-04
 updated: 2026-12-04
@@ -336,16 +336,16 @@ No aplica en esta HU.
 - [x] Test de idempotencia (segunda corrida no inserta) con base de test o mocks
 
 ### Frontend
-- [ ] No aplica
+- [x] No aplica
 
 ### Tests Frontend (Jest + RTL)
-- [ ] No aplica
+- [x] No aplica
 
 ### QA y entrega
-- [ ] `/gherkin-case-generator`
-- [ ] `/risk-identifier`
-- [ ] Decisiones D1, D4, S4, S11 copiadas a `README.md > Supuestos y decisiones`
-- [ ] README: cómo levantar la DB, aplicar migraciones y ejecutar `npm run seed` (con ejemplo de resumen)
+- [x] `/gherkin-case-generator`
+- [x] `/risk-identifier`
+- [x] Decisiones D1, D4, S4, S11 copiadas a `README.md > Supuestos y decisiones`
+- [x] README: cómo levantar la DB, aplicar migraciones y ejecutar `npm run seed` (con ejemplo de resumen)
 - [x] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
 - [x] Commit(s) Conventional Commits en inglés
-- [ ] Actualizar estado spec: `status: IMPLEMENTED`
+- [x] Actualizar estado spec: `status: IMPLEMENTED`

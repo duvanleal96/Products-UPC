@@ -327,8 +327,8 @@ Flujo de arranque: `AuthProvider` lee el token de `localStorage` y llama a `GET 
 - [x] `RequireAuth`: sin sesión redirige a `/login`
 
 ### QA y entrega
-- [ ] `/gherkin-case-generator`
-- [ ] `/risk-identifier`
+- [x] `/gherkin-case-generator`
+- [x] `/risk-identifier`
 - [x] Decisiones S1, S2, S3, S5, S6, S9, S10 y el throttle copiadas a `README.md > Supuestos y decisiones`
 - [x] README: cómo levantar el Front y ejemplo de login con curl
 - [x] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)

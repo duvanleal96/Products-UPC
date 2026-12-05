@@ -430,8 +430,8 @@ Todas requieren `Authorization: Bearer <token>`.
 - [x] Página de listado: manager no ve "Nuevo producto"
 
 ### QA y entrega
-- [ ] `/gherkin-case-generator`
-- [ ] `/risk-identifier`
+- [x] `/gherkin-case-generator`
+- [x] `/risk-identifier`
 - [x] Decisiones S7, S8, D2, D3, S6 y el cambio del `ValidationPipe` copiadas a `README.md > Supuestos y decisiones`
 - [x] README: endpoints de productos y categorías con ejemplos curl
 - [x] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
