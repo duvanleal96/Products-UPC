@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { CatalogModule } from './catalog/catalog.module';
 import { ProductsModule } from './products/products.module';
 import { UsersModule } from './users/users.module';
+import { HealthModule } from './health/health.module';
 import { SeedModule } from './seed/seed.module';
 
 @Module({
@@ -26,6 +27,7 @@ import { SeedModule } from './seed/seed.module';
     UsersModule,
     AuthModule,
     SeedModule,
+    HealthModule,
   ],
 })
 export class AppModule {}
