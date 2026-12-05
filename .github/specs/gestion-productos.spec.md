@@ -1,6 +1,6 @@
 ---
 id: SPEC-003
-status: APPROVED
+status: IN_PROGRESS
 feature: gestion-productos
 created: 2026-12-04
 updated: 2026-12-04
@@ -398,42 +398,42 @@ Todas requieren `Authorization: Bearer <token>`.
 > Marcar `[x]` al completar. El Orchestrator monitorea este checklist.
 
 ### Base de datos
-- [ ] Sin cambios de esquema (verificar)
+- [x] Sin cambios de esquema (verificar)
 
 ### Backend
-- [ ] `toIsoUtc` y `AllExceptionsFilter` (500 genérico + `errorId` en log)
-- [ ] `ValidationPipe` con `forbidNonWhitelisted: false`
-- [ ] `CatalogService` + `CategoriesController` (`GET /categories`, `GET /categories/:categoryCode/subcategories`)
-- [ ] DTOs de producto (create, update, query, response)
-- [ ] `ProductsService` (reglas 1–6, 404, 409, 23505)
-- [ ] `ProductsController` (GET lista con `?upcCode`, GET detalle, POST, PUT, PATCH, DELETE, GET `/:id/delete`)
-- [ ] Verificado con curl: admin CRUD completo; manager GET 200 y escritura 403; 400, 404, 409; 500 sin detalle técnico
+- [x] `toIsoUtc` y `AllExceptionsFilter` (500 genérico + `errorId` en log)
+- [x] `ValidationPipe` con `forbidNonWhitelisted: false`
+- [x] `CatalogService` + `CategoriesController` (`GET /categories`, `GET /categories/:categoryCode/subcategories`)
+- [x] DTOs de producto (create, update, query, response)
+- [x] `ProductsService` (reglas 1–6, 404, 409, 23505)
+- [x] `ProductsController` (GET lista con `?upcCode`, GET detalle, POST, PUT, PATCH, DELETE, GET `/:id/delete`)
+- [x] Verificado con curl: admin CRUD completo; manager GET 200 y escritura 403; 400, 404, 409; 500 sin detalle técnico
 
 ### Tests Backend (Jest)
-- [ ] `products.service.spec.ts`: crear (auditoría del servidor, UPC con cero inicial), UPC duplicado → 409, SubCategoría ∉ Categoría → 400, editar manteniendo su UPC, editar con UPC ajeno → 409, 404 en detalle, edición y borrado
-- [ ] `catalog.service.spec.ts`: subcategorías de una Categoría, Categoría inexistente → 404
-- [ ] `all-exceptions.filter.spec.ts`: HttpException se respeta; error genérico → 500 sin detalle y con `errorId`
-- [ ] `test/products.e2e-spec.ts`: 401 sin token, manager 200 en GET y 403 en POST/PUT/DELETE/GET delete, admin 400 por campo, campos de auditoría y `token` ignorados
+- [x] `products.service.spec.ts`: crear (auditoría del servidor, UPC con cero inicial), UPC duplicado → 409, SubCategoría ∉ Categoría → 400, editar manteniendo su UPC, editar con UPC ajeno → 409, 404 en detalle, edición y borrado
+- [x] `catalog.service.spec.ts`: subcategorías de una Categoría, Categoría inexistente → 404
+- [x] `all-exceptions.filter.spec.ts`: HttpException se respeta; error genérico → 500 sin detalle y con `errorId`
+- [x] `test/products.e2e-spec.ts`: 401 sin token, manager 200 en GET y 403 en POST/PUT/DELETE/GET delete, admin 400 por campo, campos de auditoría y `token` ignorados
 
 ### Frontend
-- [ ] `types/product.ts`, `types/category.ts`, `lib/dates.ts`
-- [ ] `services/products.service.ts`, `services/categories.service.ts`
-- [ ] `useProducts`, `useProduct`, `useCategories`
-- [ ] `ProductTable`, `ProductFilters`, `ProductForm`, `ConfirmDialog`, `Notice` + CSS Modules
-- [ ] Páginas `/products`, `/products/new`, `/products/[id]`, `/products/[id]/edit`
+- [x] `types/product.ts`, `types/category.ts`, `lib/dates.ts`
+- [x] `services/products.service.ts`, `services/categories.service.ts`
+- [x] `useProducts`, `useProduct`, `useCategories`
+- [x] `ProductTable`, `ProductFilters`, `ProductForm`, `ConfirmDialog`, `Notice` + CSS Modules
+- [x] Páginas `/products`, `/products/new`, `/products/[id]`, `/products/[id]/edit`
 - [ ] Verificado en el navegador como admin (crear, editar, eliminar, UPC duplicado, selects dependientes) y como manager (sin acciones, acceso directo a /new bloqueado)
 
 ### Tests Frontend (Jest + RTL)
-- [ ] `ProductForm`: campos obligatorios; UPC de 12 dígitos; UPC duplicado; cambiar Categoría limpia la SubCategoría
-- [ ] `ProductTable`: muestra columnas y UPC con cero inicial; sin acciones cuando `canEdit` es false
-- [ ] `ConfirmDialog`: confirmar y cancelar
-- [ ] Página de listado: manager no ve "Nuevo producto"
+- [x] `ProductForm`: campos obligatorios; UPC de 12 dígitos; UPC duplicado; cambiar Categoría limpia la SubCategoría
+- [x] `ProductTable`: muestra columnas y UPC con cero inicial; sin acciones cuando `canEdit` es false
+- [x] `ConfirmDialog`: confirmar y cancelar
+- [x] Página de listado: manager no ve "Nuevo producto"
 
 ### QA y entrega
 - [ ] `/gherkin-case-generator`
 - [ ] `/risk-identifier`
-- [ ] Decisiones S7, S8, D2, D3, S6 y el cambio del `ValidationPipe` copiadas a `README.md > Supuestos y decisiones`
-- [ ] README: endpoints de productos y categorías con ejemplos curl
-- [ ] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
-- [ ] Commit(s) Conventional Commits en inglés
+- [x] Decisiones S7, S8, D2, D3, S6 y el cambio del `ValidationPipe` copiadas a `README.md > Supuestos y decisiones`
+- [x] README: endpoints de productos y categorías con ejemplos curl
+- [x] Prompt/plan registrado en `ia/` (aceptado / modificado / descartado)
+- [x] Commit(s) Conventional Commits en inglés
 - [ ] Actualizar estado spec: `status: IMPLEMENTED`

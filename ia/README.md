@@ -44,6 +44,10 @@
 | 23 | Tests HU-03: 17 backend (unit + e2e con guards reales) y 23 frontend | **Aceptado** | Ejecutados por mí: todo en verde, sin errores de lint ni de tipos |
 | 24 | Spec HU-02/HU-04/HU-E3 unidas en SPEC-003 | **Aceptado** | Comparten endpoints y pantallas; separarlas duplicaba trabajo |
 | 25 | SPEC-003: `DELETE /products/:id` en el Front y `GET /:id/delete` solo como alias (S7); 500 genérico con `errorId` (S8); auditoría asignada por el servidor (D2); verificación de UPC con `GET /products?upcCode=` (D3); descartar campos desconocidos | **Aceptado sin cambios** | Corrigen las trampas manteniendo compatibilidad con el contrato del enunciado |
+| 26 | Agentes backend ∥ frontend de SPEC-003 | **Aceptado**: sin correcciones de código tras revisión (servicio de productos, filtro de errores y formulario) | Probado con curl por el agente (incluido el 500 apagando la base) y por mí en integración |
+| 27 | El agente backend añadió `stopAtFirstError` al `ValidationPipe` | **Aceptado** | Sin él, un campo vacío devolvía tres mensajes; ahora uno por campo |
+| 28 | Observaciones del agente de tests: columna "Acciones" y enlace "Ver" para el manager | **Descartadas** (no son errores) | HU-04 permite al manager consultar el detalle; solo se ocultan Editar y Eliminar |
+| 29 | Tests SPEC-003: 52 backend (unit + e2e) y 36 frontend | **Aceptado** | Ejecutados por mí: backend 80 unit + 38 e2e, frontend 63, todo en verde |
 
 ## Estructura
 
