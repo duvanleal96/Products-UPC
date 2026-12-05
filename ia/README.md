@@ -54,6 +54,9 @@
 | 33 | Agente QA: Gherkin y matriz de riesgos | **Aceptado con correcciones** (totales de escenarios, una fila de cobertura, archivo temporal) | El agente no tiene herramienta de edición y dejó sus propias erratas documentadas |
 | 34 | Riesgo de la matriz "desarrollado en Node 25, evaluado en 20/22" | **Verificado** ejecutando todas las suites y builds en `node:22-alpine` | Mi primer intento falló porque no copié `data/` al contenedor; no era un problema del código |
 | 35 | `npm audit` backend: 3 moderadas en glob/minimatch (TypeORM 0.3) | **Aceptado como riesgo documentado** | La corrección exige TypeORM 1.x (Node ≥ 20.19); solo afecta la búsqueda de archivos de migraciones |
+| 36 | Subir los `.env` como pide el enunciado | **Descartado tras cuestionarlo yo**: pregunté si era otra trampa; la IA coincidió y propuso cumplir el objetivo (levantar sin configurar nada) sin versionar `.env` | Versionar `.env` es una causa común de filtración de credenciales (decisión S12) |
+| 37 | SPEC-005: Front en Docker y carga automática solo con el catálogo vacío | **Aceptado** | Un único comando levanta todo; los reinicios no reponen productos eliminados |
+| 38 | `.env.example` raíz con `JWT_SECRET` de 19 caracteres (entregado por el reto) | **Corregido por mí a mano** (la IA no tiene permiso sobre `.env*`) | Copiarlo tal cual impedía arrancar la API, que exige ≥ 32 caracteres |
 
 ## Estructura
 
