@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
+import { CategoryBadge } from '@/components/CategoryBadge';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { Icon } from '@/components/Icon';
 import { Navbar } from '@/components/Navbar';
 import { Notice } from '@/components/Notice';
 import { RequireAuth } from '@/components/RequireAuth';
@@ -46,19 +48,47 @@ function ProductDetailView() {
 
   return (
     <main className={styles.container}>
+      <nav className={styles.breadcrumb} aria-label="Ruta de navegación">
+        <Link href="/products">Productos</Link>
+        <Icon name="arrow-right" size={14} />
+        <span aria-current="page">{product ? product.upcCode : 'Detalle'}</span>
+      </nav>
       <header className={styles.header}>
-        <h1 className={styles.title}>Detalle del producto</h1>
-        <Link href="/products" className={styles.link}>
-          Volver al listado
-        </Link>
+        <div>
+          <h1 className={styles.title}>Detalle del producto</h1>
+          {product && <p className={`${styles.subtitle} ${styles.mono}`}>{product.upcCode}</p>}
+        </div>
+        <div className={styles.buttons}>
+          <Link href="/products" className={styles.secondary}>
+            <Icon name="arrow-left" size={16} />
+            Volver al listado
+          </Link>
+          {isAdmin && product && (
+            <>
+              <Link href={`/products/${product.id}/edit`} className={styles.primary}>
+                <Icon name="edit" size={16} />
+                Editar
+              </Link>
+              <button type="button" className={styles.danger} onClick={() => setConfirming(true)}>
+                <Icon name="trash" size={16} />
+                Eliminar
+              </button>
+            </>
+          )}
+        </div>
       </header>
-      <div className={styles.content}>
-        {loading && <p role="status">Cargando…</p>}
-        {!loading && notFound && <Notice type="error" message="El producto no existe" />}
-        {!loading && !notFound && error && <Notice type="error" message={error} />}
-        {deleteError && <Notice type="error" message={deleteError} />}
-        {product && (
-          <>
+      {(loading || notFound || error || deleteError) && (
+        <div className={styles.notices}>
+          {loading && <p role="status">Cargando…</p>}
+          {!loading && notFound && <Notice type="error" message="El producto no existe" />}
+          {!loading && !notFound && error && <Notice type="error" message={error} />}
+          {deleteError && <Notice type="error" message={deleteError} />}
+        </div>
+      )}
+      {product && (
+        <div className={styles.sections}>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Identificación</h2>
             <dl className={styles.details}>
               <dt>ID</dt>
               <dd>{product.id}</dd>
@@ -66,10 +96,22 @@ function ProductDetailView() {
               <dd className={styles.mono}>{product.upcCode}</dd>
               <dt>Descripción</dt>
               <dd>{product.upcDescription ?? '—'}</dd>
+            </dl>
+          </section>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Clasificación</h2>
+            <dl className={styles.details}>
               <dt>Categoría</dt>
-              <dd>{product.categoryCode}</dd>
+              <dd>
+                <CategoryBadge code={product.categoryCode} />
+              </dd>
               <dt>SubCategoría</dt>
               <dd>{product.subCategoryCode}</dd>
+            </dl>
+          </section>
+          <section className={`${styles.section} ${styles.sectionWide}`}>
+            <h2 className={styles.sectionTitle}>Auditoría</h2>
+            <dl className={styles.details}>
               <dt>Fecha de alta</dt>
               <dd>
                 {formatUtc(product.dateAdded)} <span className={styles.iso}>({product.dateAdded})</span>
@@ -84,19 +126,9 @@ function ProductDetailView() {
               <dt>Modificado por</dt>
               <dd>{product.modifiedBy}</dd>
             </dl>
-            {isAdmin && (
-              <div className={styles.buttons}>
-                <Link href={`/products/${product.id}/edit`} className={styles.secondary}>
-                  Editar
-                </Link>
-                <button type="button" className={styles.danger} onClick={() => setConfirming(true)}>
-                  Eliminar
-                </button>
-              </div>
-            )}
-          </>
-        )}
-      </div>
+          </section>
+        </div>
+      )}
       <ConfirmDialog
         open={confirming}
         title="Eliminar producto"

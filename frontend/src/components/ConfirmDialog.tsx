@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
+import { Icon } from '@/components/Icon';
 import styles from './ConfirmDialog.module.css';
 
 interface ConfirmDialogProps {
@@ -68,6 +69,9 @@ export function ConfirmDialog({
         aria-labelledby={titleId}
         aria-describedby={descId}
       >
+        <span className={styles.icon}>
+          <Icon name="alert" size={22} />
+        </span>
         <h2 id={titleId} className={styles.title}>
           {title}
         </h2>

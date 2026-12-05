@@ -1,3 +1,4 @@
+import { Icon } from '@/components/Icon';
 import styles from './Notice.module.css';
 
 interface NoticeProps {
@@ -11,7 +12,8 @@ export function Notice({ type, message }: NoticeProps) {
       className={type === 'success' ? styles.success : styles.error}
       role={type === 'success' ? 'status' : 'alert'}
     >
-      {message}
+      <Icon name={type === 'success' ? 'check' : 'alert'} size={18} />
+      <span>{message}</span>
     </p>
   );
 }

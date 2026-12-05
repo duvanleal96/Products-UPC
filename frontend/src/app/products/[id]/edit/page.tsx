@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
+import { Icon } from '@/components/Icon';
 import { Navbar } from '@/components/Navbar';
 import { Notice } from '@/components/Notice';
 import { ProductForm } from '@/components/ProductForm';
@@ -39,6 +40,7 @@ function EditProductView() {
         <>
           <Notice type="error" message="El producto no existe" />
           <Link href="/products" className={styles.link}>
+            <Icon name="arrow-left" size={16} />
             Volver al listado
           </Link>
         </>

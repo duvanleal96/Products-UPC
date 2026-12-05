@@ -4,11 +4,13 @@ import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { Icon } from '@/components/Icon';
 import { Navbar } from '@/components/Navbar';
 import { Notice } from '@/components/Notice';
 import { ProductFilters } from '@/components/ProductFilters';
 import { ProductTable } from '@/components/ProductTable';
 import { RequireAuth } from '@/components/RequireAuth';
+import { StatCards } from '@/components/StatCards';
 import { useAuth } from '@/hooks/useAuth';
 import { useProducts } from '@/hooks/useProducts';
 import { filterProducts } from '@/lib/filterProducts';
@@ -58,18 +60,32 @@ function ProductsView() {
   return (
     <main className={styles.container}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Catálogo de productos</h1>
+        <div>
+          <h1 className={styles.title}>Catálogo de productos</h1>
+          <p className={styles.subtitle}>Consulte y administre los productos del catálogo.</p>
+        </div>
         {isAdmin && (
           <Link href="/products/new" className={styles.primary}>
+            <Icon name="plus" size={16} />
             Nuevo producto
           </Link>
         )}
       </header>
+      {(notice || error) && (
+        <div className={styles.notices}>
+          {notice && <Notice type="success" message={notice} />}
+          {error && <Notice type="error" message={error} />}
+        </div>
+      )}
+      {!loading && <StatCards items={items} />}
       <div className={styles.content}>
-        {notice && <Notice type="success" message={notice} />}
-        {error && <Notice type="error" message={error} />}
         {loading ? (
-          <p role="status">Cargando…</p>
+          <>
+            <p role="status" className="sr-only">
+              Cargando…
+            </p>
+            <ProductTable items={[]} canEdit={false} onDelete={setToDelete} loading />
+          </>
         ) : (
           <>
             <ProductFilters value={filter} categories={categories} onChange={setFilter} />
