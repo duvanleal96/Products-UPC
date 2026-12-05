@@ -8,7 +8,7 @@ Aplicación full-stack que carga el catálogo de productos desde `data/productos
 | Front | Next.js 15 (App Router) | `frontend/` | 3001 |
 | Base de datos | PostgreSQL 16 (`docker-compose.yml`) | — | 5432 |
 
-> Estado: HU-01 (modelo y carga inicial) implementada. HU-02 a HU-04 en curso.
+> Estado: HU-01 (modelo y carga inicial) y HU-03 (autenticación) implementadas. HU-02 y HU-04 en curso.
 
 ## Requisitos
 
@@ -28,9 +28,15 @@ cd backend
 npm install
 npm run migration:run              # crea las tablas
 npm run seed                       # carga el CSV y crea los usuarios
+npm run start:dev                  # API en http://localhost:3000
+
+# 3. Front (en otra terminal)
+cd frontend
+npm install
+npm run dev                        # http://localhost:3001
 ```
 
-Los archivos `.env` (raíz y `backend/.env`) están incluidos en el repositorio con valores de demo, así que no hace falta configurar nada.
+Los archivos `.env` (raíz, `backend/.env` y `frontend/.env`) están incluidos en el repositorio con valores de demo, así que no hace falta configurar nada.
 
 ### Carga inicial
 
@@ -67,7 +73,11 @@ Reiniciar desde cero: `docker compose down -v && docker compose up -d`, y luego 
 | `DATABASE_URL` | `backend/.env` | `postgresql://prueba:prueba123@localhost:5432/productos_upc` | Conexión de la API y de las migraciones |
 | `CSV_PATH` | `backend/.env` | `../data/productos.csv` | Archivo de la carga inicial |
 | `SEED_ADMIN_PASSWORD` / `SEED_MANAGER_PASSWORD` | `backend/.env` | `Admin123!` / `Manager123!` | Contraseñas de los usuarios semilla |
-| `JWT_SECRET` / `JWT_EXPIRES_IN` | `backend/.env` | — | Autenticación (HU-03) |
+| `PORT` | `backend/.env` | `3000` | Puerto de la API |
+| `JWT_SECRET` | `backend/.env` | valor de demo (≥ 32 caracteres) | Firma y validación de los tokens. **Solo lo conoce la API** |
+| `JWT_EXPIRES_IN` | `backend/.env` | `1h` | Vigencia del token |
+| `CORS_ORIGIN` | `backend/.env` | `http://localhost:3001` | Único origen autorizado a llamar a la API |
+| `NEXT_PUBLIC_API_URL` | `frontend/.env` | `http://localhost:3000` | URL de la API usada por el Front |
 
 ## Credenciales de prueba
 
@@ -76,12 +86,47 @@ Reiniciar desde cero: `docker compose down -v && docker compose up -d`, y luego 
 | `admin@prueba.local` | `Admin123!` | admin | Consultar, crear, editar y eliminar |
 | `manager@prueba.local` | `Manager123!` | manager | Solo consultar |
 
+## Autenticación
+
+Login con el contrato del enunciado (devuelve `{ accessToken }`):
+
+```bash
+curl "http://localhost:3000/auth/login?username=admin@prueba.local&password=Admin123!"
+```
+
+El Front usa el equivalente por `POST`, con las credenciales en el body:
+
+```bash
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin@prueba.local","password":"Admin123!"}'
+```
+
+Usar el token (todas las peticiones protegidas lo envían en `Authorization: Bearer`):
+
+```bash
+TOKEN=$(curl -s "http://localhost:3000/auth/login?username=admin@prueba.local&password=Admin123!" | sed 's/.*"accessToken":"\([^"]*\)".*/\1/')
+curl -H "Authorization: Bearer $TOKEN" http://localhost:3000/auth/me
+# {"id":1,"username":"admin@prueba.local","role":"admin"}
+```
+
+| Código | Cuándo |
+|--------|--------|
+| 400 | Falta `username` o `password` |
+| 401 | Credenciales inválidas, sin token, token inválido o expirado |
+| 403 | El rol no tiene permiso (p. ej. `manager` intentando escribir) |
+| 429 | Más de 5 intentos de login por minuto desde la misma IP |
+
 ## Tests
 
 ```bash
 cd backend
 npm test            # tests unitarios (Jest)
+npm run test:e2e    # tests HTTP de autenticación (supertest, sin base de datos)
 npm run test:cov    # con cobertura
+
+cd frontend
+npm test            # tests de componentes, hooks y cliente HTTP (Jest + React Testing Library)
 ```
 
 ## Modelo de datos
@@ -107,6 +152,14 @@ El enunciado incluye requisitos que entran en conflicto con buenas prácticas o 
 | D4.b | La carga puede ejecutarse más de una vez | Upsert por claves naturales; un producto solo se actualiza si el CSV es más reciente | Idempotente y sin pisar ediciones hechas desde la aplicación |
 | D4.c | Filas con problemas menores | Se cargan con advertencia (dígito verificador UPC inválido, descripción vacía, `UpdatedDate` anterior a `DateAdded`) | Los datos obligatorios son válidos; la advertencia permite corregirlas en origen |
 | S4 | Soporte debe poder leer la contraseña desde la base de datos | Contraseñas guardadas con hash bcrypt; las credenciales de demo están en este README | Guardar contraseñas legibles expone a todos los usuarios ante cualquier acceso a la base o a un backup. Soporte restablece la contraseña en lugar de leerla |
+| S1 | Login por `GET` con usuario y contraseña en la URL | Se implementa `GET /auth/login` tal cual (contrato del enunciado) con `Cache-Control: no-store` y sin registrar la URL; se agrega `POST /auth/login`, que es el que usa el Front | Las credenciales en la URL quedan en logs, proxies e historial del navegador |
+| S2 | El Front envía el `JWT_SECRET` (header `X-Jwt-Secret`) y la API firma y valida con él | El secreto vive **solo en la API**. El header `X-Jwt-Secret` se acepta pero se ignora; el Front no conoce el secreto | Un secreto que viaja desde el navegador deja de ser secreto: cualquiera podría fabricar un token con rol `admin` |
+| S3 | El token no expira | Expira en **1 hora**. La sesión se mantiene entre recargas mientras el token sea válido; al expirar, el Front vuelve al login | Un token sin expiración robado da acceso permanente |
+| S5 | El 401 indica si el usuario no existe o si la contraseña es incorrecta | Mensaje único "Usuario o contraseña incorrectos", con comparación en tiempo constante | Evita la enumeración de usuarios |
+| S6 | En crear, editar y eliminar el token va en el body | El token va **siempre** en `Authorization: Bearer`, en todos los métodos | Un único mecanismo estándar (RFC 6750) |
+| S9 | La API acepta peticiones desde cualquier origen | CORS limitado a `CORS_ORIGIN` (`http://localhost:3001`) | Reduce la superficie de ataque sin afectar al Front |
+| S10 | El token se guarda en `localStorage` | Se cumple. Mitigaciones: expiración de 1 h, acceso centralizado en `lib/session.ts`, sin `dangerouslySetInnerHTML` y Content-Security-Policy | Con `Authorization: Bearer` el token debe ser legible desde JavaScript, así que una cookie httpOnly no aplica |
+| — | (no pedido) | Límite de 5 intentos de login por minuto por IP | Protección básica contra fuerza bruta |
 | S11 | Carga inicial como endpoint `POST /load` sin token | Carga solo por comando (`npm run seed`) | El enunciado permite script o comando; se evita un endpoint público que modifica datos |
 
 Otros supuestos:
