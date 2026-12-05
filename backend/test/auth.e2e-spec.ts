@@ -57,8 +57,9 @@ describe('Auth (e2e)', () => {
     app.useGlobalPipes(
       new ValidationPipe({
         whitelist: true,
-        forbidNonWhitelisted: true,
+        forbidNonWhitelisted: false,
         transform: true,
+        stopAtFirstError: true,
       }),
     );
     await app.init();
