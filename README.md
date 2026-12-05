@@ -12,33 +12,31 @@ Aplicación full-stack que carga el catálogo de productos desde `data/productos
 
 ## Requisitos
 
-- Node.js 20 o 22 LTS (`.nvmrc` → 22) y npm
-- Docker Desktop (o Docker Engine + Compose v2)
-- Puertos libres: 5432, 3000, 3001
+- Docker Desktop (o Docker Engine + Compose v2). Con esto basta para la opción A.
+- Para la opción B: Node.js 20 o 22 LTS (`.nvmrc` → 22) y npm.
+- Puertos libres: 5432, 3000, 3001.
 
 ## Puesta en marcha
 
-Hay dos formas de levantar el proyecto. En ambas el Front se ejecuta con `npm`.
-
-### Opción A — Base de datos y API con Docker (recomendada para evaluar)
+### Opción A — Todo con Docker, un solo comando (recomendada para evaluar)
 
 ```bash
-docker compose up -d --build       # PostgreSQL + API; la API aplica las migraciones al arrancar
-docker compose ps                  # db y api deben aparecer (healthy)
-docker compose exec api npm run seed:prod   # carga inicial del CSV
-
-cd frontend && npm install && npm run dev   # Front en http://localhost:3001
+docker compose up -d --build
 ```
 
-### Opción B — API en local
+Levanta PostgreSQL, la API y el Front. La API aplica las migraciones y, **si el catálogo está vacío**, ejecuta la carga inicial del CSV. Cuando `docker compose ps` muestre `db`, `api` y `web` como `(healthy)`, abre **http://localhost:3001** e inicia sesión (ver *Credenciales de prueba*). El primer build tarda unos minutos.
+
+No hace falta crear ningún archivo `.env`: el `docker-compose.yml` trae valores de demo por defecto.
+
+### Opción B — Desarrollo local (API y Front con npm)
 
 ```bash
 # 1. Base de datos
 docker compose up -d db
-docker compose ps                  # el servicio db debe estar (healthy)
 
-# 2. API: dependencias, esquema y carga inicial
+# 2. API
 cd backend
+cp .env.example .env               # valores de demo
 npm install
 npm run migration:run              # crea las tablas
 npm run seed                       # carga el CSV y crea los usuarios
@@ -47,14 +45,14 @@ npm run start:dev                  # API en http://localhost:3000
 # 3. Front (en otra terminal)
 cd frontend
 npm install
-npm run dev                        # http://localhost:3001
+npm run dev                        # http://localhost:3001 (usa http://localhost:3000 por defecto)
 ```
 
-Los archivos `.env` (raíz, `backend/.env` y `frontend/.env`) están incluidos en el repositorio con valores de demo, así que no hace falta configurar nada.
+Los archivos `.env` **no se versionan** (decisión S12): cada carpeta tiene un `.env.example` con todas las variables y valores de demo.
 
 ### Carga inicial
 
-`npm run seed` (desde `backend/`) lee `data/productos.csv`, valida y normaliza cada fila y la carga en **una transacción**. Se puede ejecutar varias veces sin duplicar información. Al terminar imprime un resumen:
+`npm run seed` (desde `backend/`; en Docker: `docker compose exec api npm run seed:prod`) lee `data/productos.csv`, valida y normaliza cada fila y la carga en **una transacción**. Se puede ejecutar varias veces sin duplicar información. Al terminar imprime un resumen:
 
 ```
 === Seed summary ===
@@ -77,9 +75,13 @@ docker exec prueba-upc-db psql -U prueba -d productos_upc \
   -c "select line_number, source_id, severity, reason from import_errors order by line_number"
 ```
 
-Reiniciar desde cero: `docker compose down -v` (borra los datos) y repetir la puesta en marcha.
+En Docker, la carga automática al arrancar solo corre con el catálogo vacío: reiniciar los contenedores no repone productos eliminados desde la aplicación.
+
+Reiniciar desde cero: `docker compose down -v` (borra los datos) y `docker compose up -d --build`.
 
 ## Variables de entorno
+
+Documentadas en `.env.example` (raíz), `backend/.env.example` y `frontend/.env.example`. En Docker se toman de los valores por defecto del `docker-compose.yml`, que un `.env` en la raíz puede sobrescribir.
 
 | Variable | Archivo | Valor de demo | Uso |
 |----------|---------|---------------|-----|
@@ -232,10 +234,13 @@ El enunciado incluye requisitos que entran en conflicto con buenas prácticas o 
 | — | Validación de campos desconocidos en el body | Se descartan en silencio (`whitelist`) en lugar de responder 400 | Un cliente que siga el enunciado (con `token` o campos de auditoría en el body) no falla |
 | — | Listado "con todos los productos" | Se devuelven todos (109) con filtros en el Front, sin paginación de servidor | Lo pide el enunciado; la paginación queda como mejora futura |
 | E2.a | `/health` "usado como healthcheck en docker-compose" | La API se añadió a `docker-compose.yml` con healthcheck en `/health`; se puede seguir ejecutando en local (opción B) | Cumple el criterio y permite levantar base de datos y API con un comando |
-| E2.b | Carga inicial al arrancar el contenedor | Al arrancar solo se aplican las migraciones; la carga del CSV se ejecuta a demanda (`seed:prod`) | Si la carga corriera en cada arranque, los productos eliminados desde la app volverían a aparecer |
+| E2.b | Carga inicial al arrancar el contenedor | *Reemplazada por E2.b′.* Inicialmente: solo migraciones al arrancar y carga a demanda | Una carga en cada arranque repondría productos eliminados |
 | E2.c | `/health` público | Sin token, pero solo expone `up`/`down` por dependencia, sin mensajes internos ni versiones | Los orquestadores lo consultan sin credenciales |
-| E2.d | Front en Docker | No se dockeriza el Front | HU-E2 solo pide el healthcheck de la API |
+| E2.d | Front en Docker | *Reemplazada por E2.d′.* Inicialmente el Front no se dockerizaba | HU-E2 solo pedía el healthcheck de la API |
 | E2.e | Valores de demo en `docker-compose.yml` | Son valores por defecto (`${JWT_SECRET:-...}`) que `.env` puede sobrescribir | El reto exige levantar sin configurar nada |
+| S12 | Incluir el archivo `.env` en el repositorio | **No** se versionan `.env`; se versionan `.env.example` con valores de demo y el proyecto se levanta sin configurar nada con `docker compose up -d --build` | Versionar `.env` es una causa común de filtración de credenciales. Se cumple el objetivo del requisito (cero configuración) sin la mala práctica |
+| E2.b′ | (cambia E2.b) Carga del CSV a demanda | Carga automática al arrancar la API **solo si el catálogo está vacío**; la carga manual sigue disponible | El primer arranque deja el sistema con datos y los reinicios no reponen productos eliminados |
+| E2.d′ | (cambia E2.d) Front fuera de Docker | El Front también corre en Docker (servicio `web`, build `standalone`) | Un único comando levanta todo |
 | — | (no pedido) Límite de 5 intentos de login por minuto por IP | Protección básica contra fuerza bruta |
 | S11 | Carga inicial como endpoint `POST /load` sin token | Carga solo por comando (`npm run seed`) | El enunciado permite script o comando; se evita un endpoint público que modifica datos |
 
